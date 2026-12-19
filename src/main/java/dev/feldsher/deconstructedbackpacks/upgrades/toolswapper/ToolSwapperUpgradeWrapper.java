@@ -218,8 +218,10 @@ public class ToolSwapperUpgradeWrapper extends UpgradeWrapperBase<ToolSwapperUpg
 			return true;
 		}
 
-		ItemStack weaponCopy = ItemHandlerHelper.copyStackWithSize(weapon, 1);
-		InventoryHelper.extractFromInventory(weaponCopy, backpackInventory, false);
+		ItemStack weaponCopy = InventoryHelper.extractFromInventory(ItemHandlerHelper.copyStackWithSize(weapon, 1), backpackInventory, false);
+		if (weaponCopy.isEmpty()) {
+			return false;
+		}
 		if (backpackInventory.insertItem(mainHandItem, true).isEmpty()) {
 			player.setHeldItem(EnumHand.MAIN_HAND, weaponCopy);
 			giveNotInserted(player, backpackInventory.insertItem(mainHandItem, false));
