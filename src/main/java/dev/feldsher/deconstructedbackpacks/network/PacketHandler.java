@@ -1,13 +1,13 @@
 package dev.feldsher.deconstructedbackpacks.network;
 
-import dev.feldsher.deconstructedbackpacks.DeconstructedBackpacks;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import dev.feldsher.deconstructedbackpacks.compat.ae2.NetworkStashMessage;
 import net.minecraftforge.fml.relauncher.Side;
 
 public class PacketHandler {
-	public static final SimpleNetworkWrapper INSTANCE = NetworkRegistry.INSTANCE.newSimpleChannel(DeconstructedBackpacks.MOD_ID);
+	// A channel name is at most 20 characters on the wire; the mod id has 22, and a client dropped on joining a server.
+	public static final SimpleNetworkWrapper INSTANCE = NetworkRegistry.INSTANCE.newSimpleChannel("deconbackpacks");
 
 	private PacketHandler() {}
 
