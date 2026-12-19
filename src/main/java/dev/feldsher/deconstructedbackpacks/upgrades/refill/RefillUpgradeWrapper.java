@@ -170,7 +170,7 @@ public class RefillUpgradeWrapper extends UpgradeWrapperBase<RefillUpgradeWrappe
 			}
 			ItemStack extracted = InventoryHelper.extractFromInventory(toExtract, inventoryHandler, false);
 			player.setHeldItem(EnumHand.MAIN_HAND, extracted);
-			player.inventory.addItemStackToInventory(mainHandItem);
+			ItemHandlerHelper.giveItemToPlayer(player, mainHandItem);
 			return true;
 		}
 		ItemStack extracted = InventoryHelper.extractFromInventory(toExtract, inventoryHandler, false);
